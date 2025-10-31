@@ -1,0 +1,340 @@
+/* === Fixed style.css === */
+
+/* Keep original selector but it's more conventional to use "html, body" */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #f7fafc;
+}
+
+/* Background gradient layer */
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg,#f9e4f6 0%,#eaf7fa 75%,#f7fafc 100%);
+}
+
+/* Minimal blob container defaults (SVG is in the HTML) */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+  /* subtle float applied via keyframes below */
+  animation: subtleFloat 40s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+/* Centering content area (kept your original naming) */
+.center-content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-bottom: 60px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 36px;
+  margin-bottom: 24px;
+}
+.logo {
+  font-size: 2.2em;
+  background: linear-gradient(90deg,#f2a8e3,#7cd7ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.app-title {
+  font-size: 2em;
+  font-weight: 600;
+  color: #333;
+  letter-spacing: 0.03em;
+}
+
+/* Main card */
+.main-card {
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 4px 32px rgba(170,170,200,.10);
+  padding: 34px 28px 30px 28px;
+  min-width: 340px;
+  max-width: 380px;
+  width: 100%;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.mem-count {
+  color: #7cd7ea;
+  font-weight: 600;
+  font-size: 1.05em;
+  text-align: right;
+  margin-bottom: 12px;
+}
+.timeline {
+  margin-top: 10px;
+  min-height: 140px;
+}
+.mem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Memory card base style (kept your original colors/layout) */
+.memory-card {
+  background: #f7e4fa;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(170,170,200,0.08);
+  padding: 15px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  transition: box-shadow 0.18s;
+}
+
+/* Memory text */
+.memory-title {
+  font-weight: 600;
+  color: #b868c7;
+  font-size: 1.09em;
+}
+.memory-date {
+  font-size: 0.97em;
+  color: #7cd7ea;
+  margin-bottom: 2px;
+}
+.memory-story {
+  color: #473747;
+  font-size: 1.01em;
+}
+.memory-photo {
+  max-width: 80px;
+  border-radius: 9px;
+  margin-top: 5px;
+  box-shadow: 0 1px 8px rgba(170,170,200,0.11);
+}
+.memory-who {
+  color: #7cd7ea;
+  font-size: 0.95em;
+}
+
+/* Empty state */
+.empty {
+  color: #b868c7;
+  font-style: italic;
+  opacity: 0.7;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Floating action button */
+.fab {
+  position: fixed;
+  bottom: 32px;
+  right: 36px;
+  z-index: 100;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(120deg,#f2a8e3 0%,#7cd7ea 100%);
+  color: #fff;
+  font-size: 2.3em;
+  box-shadow: 0 4px 22px rgba(170,170,200,.16);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s, box-shadow 0.18s;
+}
+.fab:hover {
+  background: linear-gradient(120deg,#7cd7ea 0%,#f2a8e3 100%);
+  box-shadow: 0 8px 36px rgba(170,170,200,.22);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  background: rgba(0,0,0,0.16);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.22s;
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+.modal.active {
+  display: flex;
+}
+.modal-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 48px rgba(170,170,200,.16);
+  padding: 34px 28px 22px 28px;
+  position: relative;
+  width: 92vw;
+  max-width: 370px;
+  animation: fadeIn 0.22s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.close-btn {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  background: none;
+  border: none;
+  font-size: 1.7em;
+  color: #b868c7;
+  cursor: pointer;
+}
+.modal-card h2 {
+  color: #b868c7;
+  font-size: 1.14em;
+  font-weight: 600;
+  margin-bottom: 10px;
+  margin-top: 0;
+}
+
+/* Form inputs */
+#memoryForm input,
+#memoryForm textarea {
+  width: 100%;
+  font-size: 1em;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  border: 1.5px solid #e4c5f7;
+  border-radius: 7px;
+  background: #f9f3fb;
+  transition: border 0.2s;
+  font-family: inherit;
+  color: #473747;
+}
+#memoryForm input:focus,
+#memoryForm textarea:focus {
+  border-color: #b868c7;
+  outline: none;
+}
+#memoryForm textarea {
+  min-height: 62px;
+  resize: vertical;
+}
+.file-label {
+  color: #b868c7;
+  font-size: 0.99em;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* Actions & primary button */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+.btn.primary {
+  background: linear-gradient(90deg,#b868c7 70%,#7cd7ea 100%);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 24px;
+  font-size: 1.06em;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(170,170,200,0.09);
+  transition: background 0.18s, color 0.18s, transform 0.18s;
+}
+.btn.primary:hover {
+  background: linear-gradient(90deg,#7cd7ea 70%,#b868c7 100%);
+  transform: scale(1.04);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  color: #b868c7;
+  font-size: 1.01em;
+  opacity: 0.92;
+  margin-top: 44px;
+  margin-bottom: 16px;
+}
+
+/* ============================
+   Animation & hover (GLOBAL)
+   moved here so it's not inside the media query
+   ============================ */
+.memory-card {
+  animation: fadeInUp 0.35s ease both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.memory-card:hover {
+  box-shadow: 0 6px 24px rgba(184, 104, 199, 0.18);
+  transform: scale(1.015);
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle float for the SVG background */
+@keyframes subtleFloat {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.03) rotate(2deg); }
+  100% { transform: scale(1) rotate(-1deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .main-card, .modal-card {
+    padding: 16px 8px 14px 8px;
+    min-width: unset;
+    max-width: 99vw;
+  }
+  .header {
+    margin-top: 18px;
+    margin-bottom: 12px;
+  }
+  .fab {
+    right: 18px;
+    bottom: 18px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.7em;
+  }
+
+  /* mobile blob positioning tweak */
+  .bg-blobs {
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+  }
+}

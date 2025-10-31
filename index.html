@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Relationship Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+<svg class="bg-blobs" viewBox="0 0 800 600" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="blob1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#ffe4f6" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#f9e4f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blob2" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#eaf7fa" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#eaf7fa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blob3" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#d4eaff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#d4eaff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle id="blobA" cx="180" cy="200" r="140" fill="url(#blob1)">
+    <animate attributeName="cx" values="180;220;180" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="200;240;200" dur="9s" repeatCount="indefinite"/>
+  </circle>
+  <circle id="blobB" cx="600" cy="380" r="150" fill="url(#blob2)">
+    <animate attributeName="cx" values="600;560;600" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="380;420;380" dur="11s" repeatCount="indefinite"/>
+  </circle>
+  <circle id="blobC" cx="400" cy="100" r="110" fill="url(#blob3)">
+    <animate attributeName="cx" values="400;440;400" dur="7s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="100;130;100" dur="8s" repeatCount="indefinite"/>
+  </circle>
+</svg>
+  <div class="center-content">
+    <header class="header">
+      <span class="logo">💕</span>
+      <span class="app-title">Our Relationship Memories</span>
+    </header>
+
+    <main class="main-card">
+      <div class="mem-count" id="memCount">0 Memories</div>
+      <div id="timelineView" class="timeline">
+        <div id="list" class="mem-list"></div>
+        <div id="empty" class="empty">No memories yet. Tap "+" to add your first!</div>
+      </div>
+    </main>
+
+    <button class="fab" id="openFormBtn" title="Add Memory">+</button>
+
+    <div class="modal" id="memoryModal">
+      <div class="modal-card">
+        <button class="close-btn" id="closeModalBtn">&times;</button>
+        <h2>Add a Relationship Memory</h2>
+        <form id="memoryForm">
+          <input id="title" type="text" required placeholder="Memory Title (e.g., First Date)">
+          <input id="date" type="date" required>
+          <textarea id="story" required placeholder="Describe the moment you want to remember..."></textarea>
+          <input id="who" type="text" placeholder="Who was involved? (optional)">
+          <label class="file-label">
+            <span>Photo</span>
+            <input id="photo" type="file" accept="image/*">
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span><h1>Private relationship journal.</h1>
+        <h2> Save your memories <b>FOREVER!!!</b></h2></span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
